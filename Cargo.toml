@@ -12,6 +12,7 @@ publish = false
 
 [workspace.dependencies]
 surface = { path = "crates/surface", default-features = false }
+surface-motion = { path = "crates/surface-motion" }
 surface-kit = { path = "crates/surface-kit" }
 surface-postgres = { path = "crates/surface-postgres" }
 surface-view = { path = "crates/surface-view", default-features = false }

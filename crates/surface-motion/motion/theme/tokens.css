@@ -1,0 +1,11 @@
+:root {
+  --motion-fade: 180ms;
+  --motion-rise: 220ms;
+  --motion-distance: 0.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fade: 0s;
+    --motion-rise: 0s;
+  }
+}

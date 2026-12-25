@@ -77,9 +77,27 @@ def run(app):
     )
     q.click("a[aria-label=Notes]")
     q.fill("aside textarea", "Funnel is loose")
+    q.wait_for_function("customElements.get('motion-list') !== undefined")
+    q.evaluate("""async () => {
+        const note = document.querySelector('aside article')
+        await Promise.all(note.getAnimations().map(a => a.finished))
+        document.addEventListener('surface:shown', () => {
+            window.shifted = note.isConnected && note.getAnimations().length > 0
+        }, { once: true })
+    }""")
     q.click("text=Add note")
     q.wait_for_selector('aside article:has-text("Funnel is loose")')
     check("a note is added beside the form, which keeps its answers", q.input_value('[name="treatment.pieces"]') == "12")
+    check("the earlier note moves down as the new one arrives", q.evaluate("window.shifted"))
+    if NAME != "firefox":
+        q.emulate_media(reduced_motion="reduce")
+        q.fill("aside textarea", "Keep the lid with it")
+        q.click("text=Add note")
+        q.wait_for_selector('aside article:has-text("Keep the lid with it")')
+        check(
+            "with reduced motion the notes settle immediately",
+            q.locator("aside article").evaluate_all("notes => notes.every(note => !note.getAnimations().length)"),
+        )
     q.goto("/jobs/j2")
     q.wait_for_timeout(300)
     answer(q)

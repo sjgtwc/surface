@@ -8,6 +8,7 @@ use axum::{Router, response::Redirect, routing::get};
 use models::*;
 use surface::{App, page};
 use surface_kit::{BLOCKS, KIT};
+use surface_motion::MOTION;
 
 pub fn app() -> App {
     let pages = vec![
@@ -27,6 +28,7 @@ pub fn app() -> App {
     App::new(env!("CARGO_MANIFEST_DIR"), 4411, pages, serve::routes)
         .library(KIT)
         .library(BLOCKS)
+        .library(MOTION)
         .forms(data::fields)
         .alone(Router::new().route("/", get(|| async { Redirect::to("/jobs") })))
 }

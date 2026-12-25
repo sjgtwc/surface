@@ -13,6 +13,7 @@ tools = ["surface/tools"]
 [dependencies]
 surface.workspace = true
 surface-kit.workspace = true
+surface-motion.workspace = true
 axum.workspace = true
 form_urlencoded.workspace = true
 jiff.workspace = true

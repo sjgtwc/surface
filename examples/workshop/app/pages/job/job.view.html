@@ -1,7 +1,7 @@
 <Stage name="job">
   <Stage.Bar>
     <a href="/jobs" kind="icon" aria-label="Back to the bench" title="Back to the bench"><Icon name="arrow-left" /></a>
-    <Stage.Title>{name}</Stage.Title>
+    <Stage.Title><Scene>{name}</Scene></Stage.Title>
     <small class="state">{done ? 'Finished' : dirty ? 'Draft kept' : 'Saved'}</small>
     <button type="submit" form="job" disabled="{!dirty}" aria-keyshortcuts="Meta+S Control+S" title="Save (⌘S)">Save</button>
     <button type="submit" form="job" formaction="{path}/complete{query}" kind="primary" disabled="{!ready}">{amending ? 'Submit changes' : 'Finish'}</button>

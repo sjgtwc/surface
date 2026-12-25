@@ -1,4 +1,5 @@
 use surface_kit::{BLOCKS, KIT};
+use surface_motion::MOTION;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -10,7 +11,7 @@ fn main() {
             std::process::exit(2)
         }
     };
-    match surface::scripts::prebuild(&[KIT, BLOCKS], !check) {
+    match surface::scripts::prebuild(&[KIT, BLOCKS, MOTION], !check) {
         Ok(changed) if check && !changed.is_empty() => {
             for f in changed {
                 eprintln!("{} is out of date", f.display())
