@@ -1,15 +1,9 @@
 .list { display: contents; }
 .scene { display: inline-block; view-transition-name: surface-scene; }
+::view-transition-group(surface-scene) {
+  animation-duration: calc(var(--motion-normal) * var(--motion-scale));
+  animation-timing-function: var(--motion-ease);
+}
 @media (prefers-reduced-motion: reduce) {
   .scene { view-transition-name: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .list[data-enter="fade"] > [data-key] { animation: fade var(--motion-fade) ease-out; }
-  .list[data-enter="rise"] > [data-key] { animation: rise var(--motion-rise) ease-out; }
-}
-@keyframes fade {
-  from { opacity: 0; }
-}
-@keyframes rise {
-  from { opacity: 0; translate: 0 var(--motion-distance); }
 }

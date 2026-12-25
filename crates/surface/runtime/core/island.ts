@@ -3,13 +3,13 @@ import { served } from "@surface/core";
 type Parts = Record<string, any>;
 type Acts = Record<string, (event: any) => void>;
 
-export const island = (name: string, start: (host: HTMLElement, parts: Parts, signal: AbortSignal) => Acts | void, owner: "island" | "server" = "island") =>
+export const island = (name: string, start: (host: HTMLElement, parts: Parts, signal: AbortSignal) => Acts | void) =>
   customElements.define(
     name,
     class extends HTMLElement {
       #life?: AbortController;
       connectedCallback() {
-        if (owner === "island" && !served.has(this)) served.set(this, this.cloneNode(true) as Element);
+        if (!served.has(this)) served.set(this, this.cloneNode(true) as Element);
         const { signal } = (this.#life = new AbortController());
         const owns = (el: Element | null) => el?.closest("[data-island]") === this || el?.closest(name) === this;
         const parts = new Proxy(

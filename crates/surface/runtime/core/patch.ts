@@ -67,7 +67,7 @@ export const apply = (html: string, asked = Infinity) => {
   tag = null;
   const here = location.href;
   const box = parseTemplates(html + heard.flatMap(([at, of, late]) => (at > asked && of === here ? late : [])).join(""));
-  doc.dispatchEvent(new Event("surface:showing"));
+  doc.dispatchEvent(new CustomEvent("surface:showing", { detail: box.content }));
   guesses.off(html);
   const focus = doc.activeElement as HTMLElement | null;
   let to: string | undefined;

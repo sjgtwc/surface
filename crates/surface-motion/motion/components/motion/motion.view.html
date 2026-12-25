@@ -1,6 +1,11 @@
 <part name="Motion" about="moves direct children with a data-key when a reply changes their positions">
   <param name="enter" values="fade rise none" default="fade">
-  <motion-list class="list" data-load="idle" data-enter="{enter}"><children /></motion-list>
+  <param name="exit" values="fade none" default="none">
+  <param name="speed" values="fast normal slow" default="normal">
+  <param name="duration" takes="number" default="-1">
+  <param name="stagger" takes="number" default="0">
+  <param name="easing" values="theme linear ease-in ease-out ease-in-out" default="theme">
+  <motion-list class="list" data-load="idle" data-enter="{enter}" data-exit="{exit}" data-speed="{speed}" data-duration="{duration}" data-stagger="{stagger}" data-easing="{easing}"><children /></motion-list>
 </part>
 <part name="Scene" about="one shared heading or label per page that moves across navigation">
   <span class="scene" data-transition><children /></span>

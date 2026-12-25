@@ -78,7 +78,7 @@ A comment is sent after 20 quiet seconds. A stream ends after about ten minutes,
 | Name | Does |
 | --- | --- |
 | `surface:filled` | Fires on a region element after a patch updates it |
-| `surface:showing` | Fires on the document before a patch changes the page |
+| `surface:showing` | Fires on the document before a patch changes the page. `detail` holds the fragment of incoming templates for listeners to read |
 | `surface:shown` | Fires on the document after a patch or live update applies |
 | `surface:settled` | Fires on a form when a save or draft finishes, with `{ saved, draft, by }` in `detail` |
 | `surface:want` | Tells the loader to fetch an island or overlay |
