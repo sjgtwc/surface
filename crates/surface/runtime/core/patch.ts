@@ -67,6 +67,7 @@ export const apply = (html: string, asked = Infinity) => {
   tag = null;
   const here = location.href;
   const box = parseTemplates(html + heard.flatMap(([at, of, late]) => (at > asked && of === here ? late : [])).join(""));
+  doc.dispatchEvent(new Event("surface:showing"));
   guesses.off(html);
   const focus = doc.activeElement as HTMLElement | null;
   let to: string | undefined;
@@ -186,6 +187,10 @@ const leave = (url: string) => {
   return new Promise<never>(() => {});
 };
 
+const transitions = (html: string) =>
+  doc.querySelector("[data-transition]") || html.includes("data-transition") ||
+  !!doc.querySelector("[data-moves]") !== html.includes("data-moves");
+
 const show = async (answer: Response, turn: boolean, asked: number, whole = false, signal?: AbortSignal) => {
   if (answer.status === 304) return 304;
   const html = await answer.text();
@@ -200,7 +205,7 @@ const show = async (answer: Response, turn: boolean, asked: number, whole = fals
       match.whole = was;
     }
   };
-  if (turn && doc.startViewTransition && !calm.matches && !doc.querySelector("[data-moves]") === html.includes("data-moves")) {
+  if (turn && doc.startViewTransition && !calm.matches && transitions(html)) {
     turning?.skipTransition();
     turning = doc.startViewTransition(run);
     turning.finished.catch(() => {});
