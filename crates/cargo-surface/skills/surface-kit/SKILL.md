@@ -38,6 +38,12 @@ Colours, sizes, spaces and speeds are tokens. Declare one again in `app/theme/to
 - `--fast`, `--slow` and `--wait` are zero for people who ask for less motion, so never write a duration yourself.
 - Add icons to `app/theme/icons.svg`, as `<symbol id="anchor" viewBox="0 0 24 24">`. One with the same id as the kit's replaces it.
 
+## Motion
+
+An app with `@motion` in its sources can wrap rows in `<Motion enter="rise" speed="slow" stagger="{60}">`. Give each direct child a stable `data-key`. Prefer the named speeds. A numeric duration such as `duration="{450}"` overrides speed in milliseconds. The theme token `--motion-scale` multiplies the duration and delay. Reduced motion takes precedence.
+
+Use `<Scene>` once per page, around a label that follows a reader between pages. Keep every action usable without motion.
+
 ## Change a component
 
 Set a token or a parameter first. Copy a component only when neither can do it.

@@ -293,6 +293,7 @@ pub fn app() -> App {
     let views = vec![
         page::<HomePage>("home").shared(),
         page::<Hello>("hello"),
+        page::<crate::motion::Gallery>("gallery"),
         page::<StartPage>("start").shared(),
         page::<FrameworkPage>("framework").shared(),
         page::<MeasuresPage>("measures").shared(),
@@ -326,6 +327,7 @@ pub fn app() -> App {
                     )
                 }),
             )
+            .route("/motion", get(crate::motion::open).post(crate::motion::change))
             .route("/skill.md", get(|| async { ([(header::CONTENT_TYPE, "text/markdown; charset=utf-8")], SKILL) }))
             .route(
                 "/framework",
@@ -365,4 +367,5 @@ pub fn app() -> App {
     })
     .library(KIT)
     .library(BLOCKS)
+    .library(surface_motion::MOTION)
 }

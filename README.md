@@ -59,7 +59,7 @@ cargo surface dev
 
 You need Rust 1.97 or later. The new app has two pages, two forms and an `AGENTS.md` for coding agents. In a project you already have, `cargo surface skill` writes the same guide to `.claude/skills/`, with a second one on choosing, changing and writing components.
 
-To see every component and an example app, run `npm ci` and then `cargo run -p site -- dev` in a checkout, and open <http://127.0.0.1:4400>.
+To see every component and an example app, run `npm ci` and then `cargo run -p site -- dev` in a checkout, and open <http://127.0.0.1:4400>. The [motion examples](http://127.0.0.1:4400/motion) let you change the speed and order of a list.
 
 ## Guides
 

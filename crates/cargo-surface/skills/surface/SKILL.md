@@ -80,6 +80,12 @@ Use the first of these that does the job.
 
 Links and forms work with no script. Keep it that way: write the form and its handler first.
 
+## Motion
+
+For a list that changes order, give each row a stable `data-key`. If the app uses `surface-motion`, wrap the rows in `<Motion>` and run `cargo surface parts motion` for its choices. The server sets the order even when scripts are off.
+
+To add motion, take `surface-motion` from the same revision as `surface`, register `.library(surface_motion::MOTION)` and put `"@motion"` before `"app"` in `sources`. The kit is optional.
+
 ## Handlers
 
 - `ask.page(&[("main", view)], document)` answers with a page, or with the parts of it that changed.

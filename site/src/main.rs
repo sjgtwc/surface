@@ -1,6 +1,7 @@
 mod bar;
 mod home;
 mod kit;
+mod motion;
 mod tour;
 mod words;
 

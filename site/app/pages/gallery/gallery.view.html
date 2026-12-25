@@ -1,0 +1,49 @@
+<Shown at="motion">
+  <Opening>
+    <Opening.Title><Scene>Motion</Scene></Opening.Title>
+    <Opening.Text>Follow an object as the server changes a list. Choose a speed and a curve, then replay the entrance or change the order. With reduced motion on, changes appear immediately.</Opening.Text>
+  </Opening>
+  <div class="demo">
+    <div class="board" data-key="take-{controls.take}">
+      <Motion enter="rise" exit="fade" speed="{controls.speed == 'fast' ? 'fast' : controls.speed == 'slow' ? 'slow' : 'normal'}"
+        easing="{controls.easing == 'linear' ? 'linear' : controls.easing == 'ease-out' ? 'ease-out' : controls.easing == 'ease-in-out' ? 'ease-in-out' : 'theme'}" stagger="{controls.stagger}">
+        <div class="row" each="row in rows" data-key="{row.id}"><span class="number">{row.id}</span><strong>{row.name}</strong><small>{row.detail}</small></div>
+      </Motion>
+    </div>
+    <form class="controls" method="post" action="/motion">
+      <input type="hidden" name="turn" value="{controls.turn}">
+      <input type="hidden" name="missing" value="{controls.missing}">
+      <input type="hidden" name="take" value="{controls.take}">
+      <label>Speed<select name="speed">
+        <option value="fast" selected="{controls.speed == 'fast'}">Fast</option>
+        <option value="normal" selected="{controls.speed == 'normal'}">Normal</option>
+        <option value="slow" selected="{controls.speed == 'slow'}">Slow</option>
+      </select></label>
+      <label>Easing<select name="easing">
+        <option value="theme" selected="{controls.easing == 'theme'}">Theme</option>
+        <option value="linear" selected="{controls.easing == 'linear'}">Linear</option>
+        <option value="ease-out" selected="{controls.easing == 'ease-out'}">Ease out</option>
+        <option value="ease-in-out" selected="{controls.easing == 'ease-in-out'}">Ease in and out</option>
+      </select></label>
+      <label>Delay between rows (ms)<input type="number" name="stagger" min="0" max="300" required value="{controls.stagger}"></label>
+      <div class="actions">
+        <button type="submit" name="operation" value="replay" kind="primary">Replay</button>
+        <button type="submit" name="operation" value="rotate">Reorder</button>
+        <button type="submit" name="operation" value="toggle">{controls.missing == 0 ? 'Remove sampler' : 'Restore sampler'}</button>
+      </div>
+    </form>
+  </div>
+  <Chapter title="The list" text="Each row keeps its key. The browser moves it from its old position to its new one. Stagger sets the delay between entrances in milliseconds.">
+    <Listing name="List view" text="{source}" />
+    <p>Use fast, normal or slow for 150, 300 or 600 milliseconds. The duration parameter takes a number of milliseconds and overrides speed. The theme sets the easing curve and <code>--motion-scale</code> multiplies the duration and delay. A scale of 2 doubles both.</p>
+  </Chapter>
+  <Chapter title="Between pages" text="Put Scene around one heading on each page. A browser with view transitions can carry it from the old page to the new one.">
+    <Listing name="Page heading" text="{scene}" />
+    <p>Open <a href="/jobs">the workshop</a> and choose a job. In <a href="/jobs/j1?panel=notes">Notes</a>, add a note to see the earlier ones move down.</p>
+  </Chapter>
+  <Chapter title="Integrated by design, optional by dependency">
+    <p>Surface tells the browser when a reply changes the page. The motion library uses those events to measure the rows. An app chooses the library independently of the kit.</p>
+    <p>Add <code>surface-motion</code> alongside <code>surface</code>, register <code>.library(surface_motion::MOTION)</code> and put <code>"@motion"</code> before <code>"app"</code> in the sources in surface.json.</p>
+    <p>Only pages with a Motion list load its script. Browsers without web animations show the new order immediately. Readers who ask for reduced motion get the same immediate changes.</p>
+  </Chapter>
+</Shown>

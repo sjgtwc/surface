@@ -2,7 +2,7 @@ import json
 
 from playwright.sync_api import TimeoutError as TimedOut
 
-from engine import NAME, faults
+from engine import NAME, faults, write
 from harness import ROOT, App, check, on_a_server, suite
 
 TOUR = [json.loads(f.read_text()) for f in sorted((ROOT / "site/tour").glob("*.json"))]
@@ -13,6 +13,58 @@ class Visit(App):
         page = self.watched(**options)
         page.goto(path)
         return page
+
+
+def motion(site):
+    q = site.person("/motion")
+    q.wait_for_function("() => customElements.get('motion-list') !== undefined")
+    q.select_option('[name="speed"]', "slow")
+    q.select_option('[name="easing"]', "linear")
+    write(q.locator('[name="stagger"]'), "100")
+    q.evaluate("""() => {
+        document.addEventListener('surface:shown', () => queueMicrotask(() => {
+            window.timings = [...document.querySelectorAll('motion-list > div')].map(el => {
+                const timing = el.getAnimations()[0]?.effect.getTiming()
+                return [timing?.duration, timing?.delay, timing?.easing]
+            })
+            window.fading = !!document.querySelector('body > [inert]')?.getAnimations().length
+        }))
+    }""")
+
+    def press(name):
+        q.evaluate("window.timings = null")
+        q.get_by_role("button", name=name, exact=True).click()
+        q.wait_for_function("() => window.timings !== null")
+
+    slow = 550
+    q.evaluate("ms => document.documentElement.style.setProperty('--motion-slow', ms + 'ms')", slow)
+    press("Replay")
+    times = q.evaluate("timings")
+    check("replay uses the chosen speed, curve and gap", times == [[slow, delay, "linear"] for delay in (0, 100, 200)], times)
+    q.evaluate("document.documentElement.style.setProperty('--motion-scale', '2')")
+    press("Replay")
+    check("a theme can slow both the entrance and the delay", q.evaluate("timings[1]") == [slow * 2, 200, "linear"])
+    check("the example follows the controls", 'speed="slow" easing="linear" stagger="{100}"' in q.locator("main code").first.inner_text())
+    press("Reorder")
+    press("Remove sampler")
+    check("the removed object fades out of the list", q.evaluate("fading") and q.locator("motion-list > div").count() == 2)
+    press("Restore sampler")
+    press("Reorder")
+    q.wait_for_function(
+        "() => !document.querySelector('body > [inert]') && !document.querySelector('motion-list').getAnimations({subtree:true}).length"
+    )
+    names = q.locator("motion-list strong").all_inner_texts()
+    check(
+        "a reversal during a fade leaves one of each object in the new order", names == ["Paper theatre", "Tin steamboat", "Sampler"], names
+    )
+    if NAME != "firefox":
+        q.emulate_media(reduced_motion="reduce")
+        press("Remove sampler")
+        check("reduced motion skips both the exit and the move", q.evaluate("!fading && timings.every(t=>!t[0])"))
+        n = site.person("/motion", java_script_enabled=False)
+        n.get_by_role("button", name="Reorder").click()
+        n.wait_for_selector('motion-list > [data-key="02"]:first-child')
+        check("reordering also works without scripts", n.locator("motion-list strong").first.inner_text() == "Sampler")
 
 
 def dock(site):
@@ -283,6 +335,7 @@ def examples(site):
 
 
 SECTIONS = {
+    "motion": motion,
     "dock": dock,
     "tour": tour,
     "looks": looks,

@@ -44,6 +44,17 @@
       ]
     },
     {
+      "path": "/motion",
+      "name": "Motion",
+      "about": "How a row moves between two server updates.",
+      "notes": [
+        {
+          "title": "Keeping a row",
+          "text": "Each object keeps its key when the order changes. The browser measures its position before and after the reply."
+        }
+      ]
+    },
+    {
       "path": "/framework",
       "name": "Framework",
       "about": "What the build checks, what the server sends, and how to add behaviour.",
